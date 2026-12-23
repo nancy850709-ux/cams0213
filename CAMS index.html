@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAMS 2/13 考前衝刺進度表</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --border: #d0d7de;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --off-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 20px 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    .countdown {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+    .stat-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .bar-bg {
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 99px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      background: #5eead4;
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px 4px;
+      gap: 8px;
+    }
+    .filter-group button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .filter-group button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .reset-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    main {
+      padding: 8px 16px;
+    }
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .day-card.today {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15,118,110,0.15);
+    }
+    .day-card.done-day {
+      opacity: 0.65;
+    }
+    .day-card.off-day {
+      background: var(--off-bg);
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .day-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge-today { background: var(--primary); color: #fff; }
+    .badge-weekend { background: #e0f2fe; color: #0369a1; }
+    .badge-special { background: var(--accent-bg); color: var(--accent); }
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label.task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    label.task input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    label.task.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .tag-book { background: #ede9fe; color: #5b21b6; }
+    .tag-sum { background: #ccfbf1; color: #0f766e; }
+    .tag-quiz { background: #ffedd5; color: #9a3412; }
+    .tag-rev { background: #fee2e2; color: #991b1b; }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="title-row">
+        <h1>CAMS 2/13 衝刺進度表</h1>
+        <div class="countdown" id="countdown">計算中...</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">大本講義 (327p)</div>
+          <div class="stat-val" id="stat-book">0 / 327</div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-book"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">重點整理 (56p)</div>
+          <div class="stat-val" id="stat-sum">0 / 56</div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-sum"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">手機考題 (630題)</div>
+          <div class="stat-val" id="stat-quiz">0 / 630</div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-quiz"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container controls">
+    <div class="filter-group">
+      <button id="btn-all" class="active" onclick="setFilter('all')">全部天數</button>
+      <button id="btn-todo" onclick="setFilter('todo')">只看未完成</button>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">重設勾選紀錄</button>
+  </div>
+
+  <main class="container" id="list"></main>
+
+  <script>
+    const STORAGE_KEY = 'cams_2027_0213_v2';
+    const EXAM_DATE = new Date('2027-02-13T00:00:00+08:00');
+    const BASE_BOOK = 23;
+    const BASE_SUM = 0;
+    const BASE_QUIZ = 53;
+
+    // 2026-12-24 ~ 2027-02-13 課表生成
+    const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+    const OFF_DAYS = new Set(['2027-01-16', '2027-01-30']);
+    const QUIZ_ONLY = new Set(['2027-01-08', '2027-01-09', '2027-01-10']);
+
+    function fmtDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function buildSchedule() {
+      const days = [];
+      let book = BASE_BOOK;
+      let sum = BASE_SUM;
+      let quiz = BASE_QUIZ;
+
+      const cur = new Date('2026-12-24T00:00:00+08:00');
+      const end = new Date('2027-02-13T00:00:00+08:00');
+
+      while (cur <= end) {
+        const key = fmtDate(cur);
+        const dow = cur.getDay();
+        const isWeekend = dow === 0 || dow === 6;
+        const label = `${cur.getMonth() + 1}/${cur.getDate()} (${WEEKDAYS[dow]})`;
+        const tasks = [];
+        let note = '';
+        let badge = '';
+
+        if (key === '2027-02-13') {
+          badge = '考試日';
+          note = '今天上場考試，祝順利通過！';
+        } else if (OFF_DAYS.has(key)) {
+          badge = '不排進度';
+          note = '保留給既定行程，好好休息。';
+        } else if (key >= '2027-02-06') {
+          badge = '考前衝刺／春節';
+          tasks.push({ id: `${key}-rev1`, type: 'rev', text: '錯題複習與弱點章節補強' });
+          tasks.push({ id: `${key}-rev2`, type: 'rev', text: '模擬考／高頻考點速覽' });
+        } else if (QUIZ_ONLY.has(key)) {
+          badge = '僅刷手機題';
+          if (quiz < 630) {
+            const addQ = Math.min(25, 630 - quiz);
+            const fromQ = quiz + 1;
+            quiz += addQ;
+            tasks.push({ id: `${key}-q`, type: 'quiz', count: addQ, text: `手機考題 第 ${fromQ}–${quiz} 題（${addQ} 題）` });
+          }
+        } else {
+          // 大本講義
+          if (book < 327) {
+            const addB = Math.min(isWeekend ? 11 : 7, 327 - book);
+            const fromB = book + 1;
+            book += addB;
+            tasks.push({ id: `${key}-b`, type: 'book', count: addB, text: `大本講義 p.${fromB}–${book}（${addB} 頁）` });
+          }
+          // 重點整理（六日不看）
+          if (!isWeekend && sum < 56) {
+            const addS = Math.min(2, 56 - sum);
+            const fromS = sum + 1;
+            sum += addS;
+            tasks.push({ id: `${key}-s`, type: 'sum', count: addS, text: `重點整理 p.${fromS}–${sum}（${addS} 頁）` });
+          }
+          // 手機考題
+          if (quiz < 630) {
+            const addQ = Math.min(isWeekend ? 15 : 13, 630 - quiz);
+            const fromQ = quiz + 1;
+            quiz += addQ;
+            tasks.push({ id: `${key}-q`, type: 'quiz', count: addQ, text: `手機考題 第 ${fromQ}–${quiz} 題（${addQ} 題）` });
+          }
+          if (key >= '2027-02-01' && tasks.length === 0) {
+            badge = '緩衝／模擬考';
+            tasks.push({ id: `${key}-rev`, type: 'rev', text: '全科模擬考練習與錯題訂正' });
+          }
+        }
+
+        days.push({ key, label, isWeekend, badge, note, tasks, isOff: OFF_DAYS.has(key) });
+        cur.setDate(cur.getDate() + 1);
+      }
+      return days;
+    }
+
+    const schedule = buildSchedule();
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let filterMode = 'all';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function setFilter(mode) {
+      filterMode = mode;
+      document.getElementById('btn-all').classList.toggle('active', mode === 'all');
+      document.getElementById('btn-todo').classList.toggle('active', mode === 'todo');
+      render();
+    }
+
+    function toggleTask(id) {
+      state[id] = !state[id];
+      saveState();
+      render();
+    }
+
+    function resetAll() {
+      if (confirm('確定要清除所有勾選紀錄嗎？')) {
+        state = {};
+        saveState();
+        render();
+      }
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = Math.ceil((EXAM_DATE - now) / (1000 * 60 * 60 * 24));
+      document.getElementById('countdown').textContent = diff > 0 ? `倒數 ${diff} 天` : (diff === 0 ? '今天考試' : '已完賽');
+    }
+
+    function render() {
+      updateCountdown();
+      const todayKey = fmtDate(new Date());
+      let doneBook = BASE_BOOK;
+      let doneSum = BASE_SUM;
+      let doneQuiz = BASE_QUIZ;
+
+      const listEl = document.getElementById('list');
+      listEl.innerHTML = '';
+
+      schedule.forEach(day => {
+        let allDone = day.tasks.length > 0;
+        day.tasks.forEach(t => {
+          const checked = !!state[t.id];
+          if (!checked) allDone = false;
+          if (checked) {
+            if (t.type === 'book') doneBook += t.count || 0;
+            if (t.type === 'sum') doneSum += t.count || 0;
+            if (t.type === 'quiz') doneQuiz += t.count || 0;
+          }
+        });
+
+        if (filterMode === 'todo' && (allDone || day.isOff)) return;
+
+        const card = document.createElement('div');
+        card.className = 'day-card' + (day.key === todayKey ? ' today' : '') + (allDone ? ' done-day' : '') + (day.isOff ? ' off-day' : '');
+
+        const badges = [];
+        if (day.key === todayKey) badges.push('<span class="badge badge-today">今天</span>');
+        else if (day.isWeekend && !day.badge) badges.push('<span class="badge badge-weekend">假日</span>');
+        if (day.badge) badges.push(`<span class="badge badge-special">${day.badge}</span>`);
+
+        let html = `<div class="day-header"><div class="day-title">${day.label} ${badges.join('')}</div></div>`;
+        if (day.note) {
+          html += `<div class="note">${day.note}</div>`;
+        } else {
+          html += '<div class="task-list">';
+          day.tasks.forEach(t => {
+            const checked = !!state[t.id];
+            const tagMap = {
+              book: ['tag-book', '講義'],
+              sum: ['tag-sum', '重點'],
+              quiz: ['tag-quiz', '考題'],
+              rev: ['tag-rev', '衝刺']
+            };
+            const [cls, txt] = tagMap[t.type];
+            html += `
+              <label class="task ${checked ? 'checked' : ''}">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+                <span class="tag ${cls}">${txt}</span>
+                <span>${t.text}</span>
+              </label>
+            `;
+          });
+          html += '</div>';
+        }
+        card.innerHTML = html;
+        listEl.appendChild(card);
+      });
+
+      document.getElementById('stat-book').textContent = `${Math.min(doneBook, 327)} / 327`;
+      document.getElementById('bar-book').style.width = `${Math.min(100, (doneBook / 327) * 100)}%`;
+
+      document.getElementById('stat-sum').textContent = `${Math.min(doneSum, 56)} / 56`;
+      document.getElementById('bar-sum').style.width = `${Math.min(100, (doneSum / 56) * 100)}%`;
+
+      document.getElementById('stat-quiz').textContent = `${Math.min(doneQuiz, 630)} / 630`;
+      document.getElementById('bar-quiz').style.width = `${Math.min(100, (doneQuiz / 630) * 100)}%`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
