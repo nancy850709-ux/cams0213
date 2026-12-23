@@ -4,113 +4,182 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CAMS 2/13 考前衝刺進度表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --text: #1f2328;
-      --muted: #656d76;
-      --primary: #0f766e;
-      --primary-light: #ccfbf1;
-      --border: #d0d7de;
-      --accent: #b45309;
-      --accent-bg: #fef3c7;
-      --off-bg: #f1f5f9;
+      /* 咖啡棕 × 霧藍 × 秋冬暖白 */
+      --bg-base: #f5efe6;
+      --plaid-brown: rgba(139, 98, 70, 0.055);
+      --plaid-blue: rgba(58, 90, 120, 0.06);
+      --card: rgba(255, 252, 248, 0.94);
+      --text: #3d2c23;
+      --muted: #7a685d;
+      --coffee: #6b442a;
+      --coffee-dark: #4a2e1b;
+      --coffee-soft: #efe5d8;
+      --blue: #3a5a78;
+      --blue-dark: #263f56;
+      --blue-soft: #e3ecf2;
+      --berry: #8c4340;
+      --berry-soft: #f5e6e5;
+      --border: #dfd3c3;
+      --shadow: 0 8px 24px rgba(61, 44, 35, 0.07);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
       color: var(--text);
-      padding-bottom: 48px;
+      padding-bottom: 64px;
+      /* 精緻細格紋背景 */
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(90deg, var(--plaid-brown) 1px, transparent 1px),
+        linear-gradient(180deg, var(--plaid-brown) 1px, transparent 1px),
+        linear-gradient(90deg, var(--plaid-blue) 18px, transparent 18px),
+        linear-gradient(180deg, var(--plaid-blue) 18px, transparent 18px);
+      background-size: 18px 18px, 18px 18px, 72px 72px, 72px 72px;
+      background-position: 0 0, 0 0, 18px 18px, 18px 18px;
     }
+
     header {
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #fff;
-      padding: 20px 16px 18px;
+      background: linear-gradient(135deg, #2d465e 0%, #3a5a78 48%, #5e3d28 100%);
+      color: #fdf8f2;
+      padding: 26px 18px 22px;
       position: sticky;
       top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      z-index: 20;
+      box-shadow: 0 6px 20px rgba(38, 63, 86, 0.22);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.16);
     }
+
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
     }
+
     .title-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
     }
-    h1 {
-      font-size: 1.25rem;
+
+    .title-block h1 {
+      font-family: "Playfair Display", "Noto Sans TC", serif;
+      font-size: 1.45rem;
       margin: 0;
+      letter-spacing: 0.5px;
       font-weight: 700;
     }
-    .countdown {
-      background: rgba(255,255,255,0.2);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
+
+    .subtitle {
+      font-size: 0.8rem;
+      opacity: 0.86;
+      margin-top: 3px;
+      letter-spacing: 0.3px;
     }
+
+    .countdown {
+      background: rgba(255, 248, 240, 0.18);
+      border: 1px solid rgba(255, 248, 240, 0.35);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 16px;
     }
+
     .stat-box {
-      background: rgba(255,255,255,0.14);
-      border-radius: 10px;
-      padding: 8px 10px;
+      background: rgba(255, 252, 248, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(4px);
     }
+
     .stat-label {
       font-size: 0.72rem;
       opacity: 0.9;
+      letter-spacing: 0.3px;
     }
+
     .stat-val {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
-      margin-top: 2px;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
     }
+
     .bar-bg {
-      background: rgba(255,255,255,0.25);
+      background: rgba(255, 255, 255, 0.22);
       height: 6px;
       border-radius: 99px;
-      margin-top: 6px;
+      margin-top: 7px;
       overflow: hidden;
     }
+
     .bar-fill {
-      background: #5eead4;
       height: 100%;
       width: 0%;
-      transition: width 0.25s ease;
+      border-radius: 99px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    #bar-book { background: #e8c39e; }
+    #bar-sum  { background: #b8d3e8; }
+    #bar-quiz { background: #e3a8a4; }
+
     .controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px 4px;
+      padding: 16px 16px 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
       gap: 8px;
     }
+
     .filter-group button {
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
+      color: var(--coffee-dark);
+      padding: 7px 14px;
+      border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(61, 44, 35, 0.04);
     }
+
+    .filter-group button:hover {
+      border-color: var(--blue);
+    }
+
     .filter-group button.active {
-      background: var(--primary);
+      background: var(--blue);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--blue);
+      box-shadow: 0 4px 10px rgba(58, 90, 120, 0.25);
     }
+
     .reset-btn {
       border: none;
       background: transparent;
@@ -119,86 +188,142 @@
       text-decoration: underline;
       cursor: pointer;
     }
-    main {
-      padding: 8px 16px;
+
+    .reset-btn:hover { color: var(--berry); }
+
+    .phase-banner {
+      margin: 14px 16px 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--coffee-soft);
+      border-left: 4px solid var(--coffee);
+      color: var(--coffee-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
+
+    main {
+      padding: 4px 16px;
+    }
+
     .day-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, opacity 0.25s ease;
     }
+
     .day-card.today {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15,118,110,0.15);
+      border: 2px solid var(--blue);
+      box-shadow: 0 8px 24px rgba(58, 90, 120, 0.16);
+      background: #ffffff;
     }
+
     .day-card.done-day {
-      opacity: 0.65;
+      opacity: 0.6;
+      box-shadow: none;
     }
+
     .day-card.off-day {
-      background: var(--off-bg);
+      background: rgba(242, 236, 228, 0.72);
+      border-style: dashed;
+      box-shadow: none;
     }
+
     .day-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
     }
+
     .day-title {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1rem;
+      color: var(--coffee-dark);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
+
     .badge {
       font-size: 0.72rem;
-      padding: 2px 7px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
+      letter-spacing: 0.2px;
     }
-    .badge-today { background: var(--primary); color: #fff; }
-    .badge-weekend { background: #e0f2fe; color: #0369a1; }
-    .badge-special { background: var(--accent-bg); color: var(--accent); }
+    .badge-today { background: var(--blue); color: #fff; }
+    .badge-sat   { background: var(--coffee-soft); color: var(--coffee); }
+    .badge-rest  { background: #e8e1d9; color: var(--muted); }
+    .badge-quiz  { background: var(--berry-soft); color: var(--berry); }
+    .badge-sprint { background: var(--blue-soft); color: var(--blue-dark); }
+
     .task-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
+
     label.task {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
     }
+
+    label.task:hover {
+      background: rgba(239, 229, 216, 0.45);
+    }
+
     label.task input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
+      width: 19px;
+      height: 19px;
+      accent-color: var(--blue);
       cursor: pointer;
       flex-shrink: 0;
     }
+
     label.task.checked span {
       text-decoration: line-through;
       color: var(--muted);
     }
+
     .tag {
       font-size: 0.72rem;
-      padding: 2px 6px;
+      padding: 2px 8px;
       border-radius: 6px;
-      font-weight: 600;
+      font-weight: 700;
       flex-shrink: 0;
+      letter-spacing: 0.3px;
     }
-    .tag-book { background: #ede9fe; color: #5b21b6; }
-    .tag-sum { background: #ccfbf1; color: #0f766e; }
-    .tag-quiz { background: #ffedd5; color: #9a3412; }
-    .tag-rev { background: #fee2e2; color: #991b1b; }
+    .tag-book { background: var(--coffee-soft); color: var(--coffee-dark); }
+    .tag-sum  { background: var(--blue-soft); color: var(--blue-dark); }
+    .tag-quiz { background: var(--berry-soft); color: var(--berry); }
+    .tag-rev  { background: #e6dfd5; color: #4a3b32; }
+
     .note {
-      font-size: 0.85rem;
+      font-size: 0.87rem;
       color: var(--muted);
+      padding: 2px 4px;
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid { gap: 6px; }
+      .stat-val { font-size: 0.9rem; }
+      .title-block h1 { font-size: 1.25rem; }
     }
   </style>
 </head>
@@ -206,7 +331,10 @@
   <header>
     <div class="container">
       <div class="title-row">
-        <h1>CAMS 2/13 衝刺進度表</h1>
+        <div class="title-block">
+          <h1>CAMS 2/13 衝刺進度表</h1>
+          <div class="subtitle">前期衝刺講義 · 後期專攻刷題 · 週日安息日</div>
+        </div>
         <div class="countdown" id="countdown">計算中...</div>
       </div>
       <div class="stats-grid">
@@ -240,16 +368,15 @@
   <main class="container" id="list"></main>
 
   <script>
-    const STORAGE_KEY = 'cams_2027_0213_v2';
+    const STORAGE_KEY = 'cams_2027_0213_v3_plaid';
     const EXAM_DATE = new Date('2027-02-13T00:00:00+08:00');
-    const BASE_BOOK = 23;
-    const BASE_SUM = 0;
-    const BASE_QUIZ = 53;
+    const BASE_BOOK = 23; // 已看到 23 頁
+    const BASE_SUM = 0;   // 重點整理起始
+    const BASE_QUIZ = 53; // 已做 53 題
 
-    // 2026-12-24 ~ 2027-02-13 課表生成
     const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
-    const OFF_DAYS = new Set(['2027-01-16', '2027-01-30']);
-    const QUIZ_ONLY = new Set(['2027-01-08', '2027-01-09', '2027-01-10']);
+    const EXTRA_OFF_DAYS = new Set(['2027-01-16', '2027-01-30']); // 既有不排進度之週六
+    const QUIZ_ONLY = new Set(['2027-01-08', '2027-01-09']); // 1/10 為週日直接休假
 
     function fmtDate(d) {
       const y = d.getFullYear();
@@ -270,59 +397,81 @@
       while (cur <= end) {
         const key = fmtDate(cur);
         const dow = cur.getDay();
-        const isWeekend = dow === 0 || dow === 6;
+        const isSunday = dow === 0;
+        const isSaturday = dow === 6;
+        const isWeekend = isSunday || isSaturday;
+        const isOff = isSunday || EXTRA_OFF_DAYS.has(key);
         const label = `${cur.getMonth() + 1}/${cur.getDate()} (${WEEKDAYS[dow]})`;
         const tasks = [];
         let note = '';
         let badge = '';
+        let badgeClass = '';
+        let phase = '';
+
+        if (key === '2026-12-24') phase = 'PHASE 1 · 講義衝刺期（12/24 – 1/19）— 大本講義與重點整理為主，題目保手感';
+        if (key === '2027-01-20') phase = 'PHASE 2 · 考題衝刺期（1/20 – 2/5）— 手機題庫大量刷題，講義收尾';
+        if (key === '2027-02-06') phase = 'PHASE 3 · 春節與考前最終衝刺（2/6 – 2/12）— 錯題複習與模擬考';
+
+        const isPhase1 = key < '2027-01-20';
 
         if (key === '2027-02-13') {
           badge = '考試日';
-          note = '今天上場考試，祝順利通過！';
-        } else if (OFF_DAYS.has(key)) {
-          badge = '不排進度';
-          note = '保留給既定行程，好好休息。';
+          badgeClass = 'badge-quiz';
+          note = '今天上場考試，沉著應戰，祝順利通過！';
+        } else if (isOff) {
+          badge = isSunday ? '週日休息' : '不排進度';
+          badgeClass = 'badge-rest';
+          note = isSunday ? '週日不排進度，好好放鬆充電。' : '保留給既定行程，不排進度。';
         } else if (key >= '2027-02-06') {
-          badge = '考前衝刺／春節';
-          tasks.push({ id: `${key}-rev1`, type: 'rev', text: '錯題複習與弱點章節補強' });
-          tasks.push({ id: `${key}-rev2`, type: 'rev', text: '模擬考／高頻考點速覽' });
+          badge = '考前衝刺';
+          badgeClass = 'badge-sprint';
+          tasks.push({ id: `${key}-rev1`, type: 'rev', text: '錯題複習與弱點觀念補強' });
+          tasks.push({ id: `${key}-rev2`, type: 'rev', text: '高頻考點速覽／線上模擬考' });
         } else if (QUIZ_ONLY.has(key)) {
           badge = '僅刷手機題';
+          badgeClass = 'badge-quiz';
           if (quiz < 630) {
-            const addQ = Math.min(25, 630 - quiz);
+            const addQ = Math.min(24, 630 - quiz);
             const fromQ = quiz + 1;
             quiz += addQ;
             tasks.push({ id: `${key}-q`, type: 'quiz', count: addQ, text: `手機考題 第 ${fromQ}–${quiz} 題（${addQ} 題）` });
           }
         } else {
-          // 大本講義
+          // 大本講義：前期重壓(平9/六13)，後期收尾(平7/六10)
           if (book < 327) {
-            const addB = Math.min(isWeekend ? 11 : 7, 327 - book);
+            const targetB = isPhase1 ? (isSaturday ? 13 : 9) : (isSaturday ? 10 : 7);
+            const addB = Math.min(targetB, 327 - book);
             const fromB = book + 1;
             book += addB;
             tasks.push({ id: `${key}-b`, type: 'book', count: addB, text: `大本講義 p.${fromB}–${book}（${addB} 頁）` });
           }
-          // 重點整理（六日不看）
+          // 重點整理：平日放公司看（六日不看）
           if (!isWeekend && sum < 56) {
             const addS = Math.min(2, 56 - sum);
             const fromS = sum + 1;
             sum += addS;
             tasks.push({ id: `${key}-s`, type: 'sum', count: addS, text: `重點整理 p.${fromS}–${sum}（${addS} 頁）` });
           }
-          // 手機考題
+          // 手機考題：前期輕鬆(平7/六10)，後期衝刺(平24/六30)
           if (quiz < 630) {
-            const addQ = Math.min(isWeekend ? 15 : 13, 630 - quiz);
+            const targetQ = isPhase1 ? (isSaturday ? 10 : 7) : (isSaturday ? 30 : 24);
+            const addQ = Math.min(targetQ, 630 - quiz);
             const fromQ = quiz + 1;
             quiz += addQ;
             tasks.push({ id: `${key}-q`, type: 'quiz', count: addQ, text: `手機考題 第 ${fromQ}–${quiz} 題（${addQ} 題）` });
           }
+          if (isSaturday && !badge) {
+            badge = '週六';
+            badgeClass = 'badge-sat';
+          }
           if (key >= '2027-02-01' && tasks.length === 0) {
             badge = '緩衝／模擬考';
+            badgeClass = 'badge-sprint';
             tasks.push({ id: `${key}-rev`, type: 'rev', text: '全科模擬考練習與錯題訂正' });
           }
         }
 
-        days.push({ key, label, isWeekend, badge, note, tasks, isOff: OFF_DAYS.has(key) });
+        days.push({ key, label, badge, badgeClass, note, tasks, isOff, phase });
         cur.setDate(cur.getDate() + 1);
       }
       return days;
@@ -387,13 +536,19 @@
 
         if (filterMode === 'todo' && (allDone || day.isOff)) return;
 
+        if (day.phase && filterMode === 'all') {
+          const pb = document.createElement('div');
+          pb.className = 'phase-banner';
+          pb.textContent = day.phase;
+          listEl.appendChild(pb);
+        }
+
         const card = document.createElement('div');
         card.className = 'day-card' + (day.key === todayKey ? ' today' : '') + (allDone ? ' done-day' : '') + (day.isOff ? ' off-day' : '');
 
         const badges = [];
         if (day.key === todayKey) badges.push('<span class="badge badge-today">今天</span>');
-        else if (day.isWeekend && !day.badge) badges.push('<span class="badge badge-weekend">假日</span>');
-        if (day.badge) badges.push(`<span class="badge badge-special">${day.badge}</span>`);
+        if (day.badge) badges.push(`<span class="badge ${day.badgeClass}">${day.badge}</span>`);
 
         let html = `<div class="day-header"><div class="day-title">${day.label} ${badges.join('')}</div></div>`;
         if (day.note) {
