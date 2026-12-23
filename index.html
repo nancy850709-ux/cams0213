@@ -44,7 +44,6 @@
       background-position: 0 0, 0 0, 18px 18px, 18px 18px;
     }
 
-    /* 實色霧藍 Header + 可愛童趣點點與小插圖 */
     header {
       background-color: #3a5a78;
       background-image:
@@ -398,14 +397,13 @@
   <main class="container" id="list"></main>
 
   <script>
-    const STORAGE_KEY = 'cams_2027_0213_v4_cute';
+    const STORAGE_KEY = 'cams_2027_0213_v5_cute';
     const EXAM_DATE = new Date('2027-02-13T00:00:00+08:00');
     const BASE_BOOK = 23;
     const BASE_SUM = 0;
     const BASE_QUIZ = 53;
 
     const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
-    const EXTRA_OFF_DAYS = new Set(['2027-01-16', '2027-01-30']);
     const TAINAN_DAYS = new Set(['2027-01-08', '2027-01-09']); // 1/10 為週日直接休息
 
     function fmtDate(d) {
@@ -430,7 +428,7 @@
         const isSunday = dow === 0;
         const isSaturday = dow === 6;
         const isWeekend = isSunday || isSaturday;
-        const isOff = isSunday || EXTRA_OFF_DAYS.has(key);
+        const isOff = isSunday;
         const label = `${cur.getMonth() + 1}/${cur.getDate()} (${WEEKDAYS[dow]})`;
         const tasks = [];
         let note = '';
@@ -449,9 +447,9 @@
           badgeClass = 'badge-quiz';
           note = '今天上場考試，沉著應戰，祝順利通過！';
         } else if (isOff) {
-          badge = key === '2027-01-10' ? '台南旅遊 · 週日休' : (isSunday ? '週日休息' : '不排進度');
+          badge = key === '2027-01-10' ? '台南旅遊 · 週日休' : '週日休息';
           badgeClass = 'badge-rest';
-          note = key === '2027-01-10' ? '台南小旅行，今天不排進度好好玩！' : (isSunday ? '週日不排進度，好好放鬆充電。' : '保留給既定行程，不排進度。');
+          note = key === '2027-01-10' ? '台南小旅行，今天不排進度好好玩！' : '週日不排進度，好好放鬆充電。';
         } else if (key >= '2027-02-06') {
           badge = '考前衝刺';
           badgeClass = 'badge-sprint';
@@ -468,7 +466,7 @@
           }
         } else {
           if (book < 327) {
-            const targetB = isPhase1 ? (isSaturday ? 13 : 9) : (isSaturday ? 10 : 7);
+            const targetB = isPhase1 ? (isSaturday ? 12 : 9) : (isSaturday ? 9 : 6);
             const addB = Math.min(targetB, 327 - book);
             const fromB = book + 1;
             book += addB;
@@ -481,7 +479,7 @@
             tasks.push({ id: `${key}-s`, type: 'sum', count: addS, text: `重點整理 p.${fromS}–${sum}（${addS} 頁）` });
           }
           if (quiz < 630) {
-            const targetQ = isPhase1 ? (isSaturday ? 10 : 7) : (isSaturday ? 32 : 26);
+            const targetQ = isPhase1 ? (isSaturday ? 10 : 7) : (isSaturday ? 28 : 24);
             const addQ = Math.min(targetQ, 630 - quiz);
             const fromQ = quiz + 1;
             quiz += addQ;
